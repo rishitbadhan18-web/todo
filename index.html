@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Chomsky Hierarchy Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Background grid -->
+  <div class="bg-grid"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">{</span>
+        <span class="logo-text">CHOMSKY</span>
+        <span class="logo-sub">HIERARCHY</span>
+        <span class="logo-bracket">}</span>
+      </div>
+      <p class="header-tagline">A Visual Guide to Formal Language Theory</p>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <!-- Intro section -->
+    <section class="intro-section">
+      <div class="intro-text">
+        <h1>The Four Levels of <br/><em>Formal Languages</em></h1>
+        <p>Noam Chomsky's hierarchy classifies all formal languages into four nested classes—each defined by the type of grammar needed to generate it, and the automaton required to recognize it.</p>
+        <div class="key-insight">
+          <span class="key-label">KEY INSIGHT</span>
+          <span class="key-content">Every level of the hierarchy properly contains all levels below it.</span>
+        </div>
+      </div>
+      <div class="intro-visual" id="nestingDiagram"></div>
+    </section>
+
+    <!-- Navigation tabs -->
+    <nav class="level-tabs" role="tablist">
+      <button class="tab-btn active" data-level="0" role="tab" aria-selected="true">
+        <span class="tab-num">Type 3</span>
+        <span class="tab-name">Regular</span>
+      </button>
+      <button class="tab-btn" data-level="1" role="tab" aria-selected="false">
+        <span class="tab-num">Type 2</span>
+        <span class="tab-name">Context-Free</span>
+      </button>
+      <button class="tab-btn" data-level="2" role="tab" aria-selected="false">
+        <span class="tab-num">Type 1</span>
+        <span class="tab-name">Context-Sensitive</span>
+      </button>
+      <button class="tab-btn" data-level="3" role="tab" aria-selected="false">
+        <span class="tab-num">Type 0</span>
+        <span class="tab-name">Recursively Enumerable</span>
+      </button>
+    </nav>
+
+    <!-- Detail cards -->
+    <section class="detail-section" id="detailSection"></section>
+
+    <!-- Comparison Table -->
+    <section class="comparison-section">
+      <h2 class="section-title">Side-by-Side Comparison</h2>
+      <div class="table-wrapper">
+        <table class="comparison-table" id="comparisonTable"></table>
+      </div>
+    </section>
+
+    <!-- Automata Simulator -->
+    <section class="simulator-section">
+      <h2 class="section-title">Automata Simulator</h2>
+      <p class="section-subtitle">Test strings against example languages at each level</p>
+      <div class="simulator-card" id="simulatorCard"></div>
+    </section>
+
+    <!-- Grammar Rules Explorer -->
+    <section class="grammar-section">
+      <h2 class="section-title">Grammar Rule Explorer</h2>
+      <p class="section-subtitle">See how production rules differ across the hierarchy</p>
+      <div class="grammar-grid" id="grammarGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Chomsky Hierarchy Visualization Tool &mdash; Formal Language Theory</p>
+      <p class="footer-sub">Based on Noam Chomsky's 1956 classification of formal grammars</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/nesting.js"></script>
+  <script src="js/detail.js"></script>
+  <script src="js/table.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/grammar.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
